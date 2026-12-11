@@ -4,7 +4,11 @@
 #
 
 app = 'flybg'
-primary_region = 'ord'
+# Not ord: ord stopped accepting new machines on 2026-12-10, and the canary
+# (superfly/air-traffic) now runs only in regions that still do. The primary
+# region needs a machine for min_machines_running to keep one running, and is
+# where a deploy creates the first machine of an empty group.
+primary_region = 'iad'
 kill_signal = 'SIGTERM'
 
 [build]
